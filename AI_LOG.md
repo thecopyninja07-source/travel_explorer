@@ -123,7 +123,33 @@ distance formula.
 
 ---
 
-## Entry 7 - Review before the defense
+## Entry 7 - A blank Trips tab found in the browser
+
+**What I asked:** a check of the screens in a browser, with screenshots.
+
+**What the AI produced:** a working app in the widget tests, but in the browser
+the Trips tab showed a grey area with nothing in it.
+
+**What was wrong or missing:** two real bugs.
+- `TripProvider.load()` called `prefs.getString()` outside its `try` block. A
+  saved value of the wrong type made the whole provider throw, and the whole
+  tab died. In a release build Flutter shows a grey box instead of the error,
+  so it looked like a drawing problem. I moved the read inside the `try` and
+did the same in `SettingsProvider`.
+- The date row of a trip card had no `Expanded`, so it overflowed on a phone
+  width. I wrapped the text.
+
+I also replaced the `TabBar` + `TabBarView` of My Trips with a
+`SegmentedButton`. Fewer moving parts, one screen, and it is easier to explain
+and to change live.
+
+**What I changed:** `trip_provider.dart`, `settings_provider.dart`,
+`my_trips_screen.dart`, and two new widget tests (one for the normal case, one
+for a broken saved value).
+
+---
+
+## Entry 8 - Review before the defense
 
 **What I asked:** a review of the whole app against the brief, and questions a
 teacher could ask.

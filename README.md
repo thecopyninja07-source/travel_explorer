@@ -79,6 +79,19 @@ The key is read in `lib/services/country_service.dart` with
 `http://localhost` to the allowed origins of your key. If you do not, the
 browser blocks the request.
 
+### Test without using your quota
+
+The free plan allows 1,000 requests per month and a full load costs 3. To work
+on the UI without spending them, the base URL can be changed at build time:
+
+```bash
+flutter run --dart-define=RC_API_KEY=test \
+  --dart-define=RC_BASE_URL=http://127.0.0.1:8089/countries/v5
+```
+
+Point it at any small server that returns the same JSON shape. The default is
+the real REST Countries URL.
+
 **Platform note (Windows only):** this machine has Windows Smart App Control
 turned on. It blocks an Apple-only build helper of `shared_preferences_foundation`
 2.6.x, so `pubspec.yaml` pins version 2.5.6 in `dependency_overrides`. The
@@ -205,3 +218,7 @@ The tests check the distance formula (Tunis to Paris is about 1500 km), the
 - `flutter analyze` is clean except the `package:flutter/material.dart`
   deprecation notice of Flutter 3.50, which also appears in the official
   template.
+- Flags come from `flags.restcountries.com`, which needs no key. On the web,
+  some flag images can be blocked by CORS; the app then shows a grey
+  placeholder with the country code instead of breaking. On Android the
+  images load normally.
