@@ -25,9 +25,9 @@ class TripProvider extends ChangeNotifier {
   int get count => _trips.length;
 
   void load() {
-    final raw = _prefs.getString(_tripsKey);
-    if (raw == null || raw.isEmpty) return;
     try {
+      final raw = _prefs.getString(_tripsKey);
+      if (raw == null || raw.isEmpty) return;
       final list = jsonDecode(raw);
       if (list is List) {
         _trips = list

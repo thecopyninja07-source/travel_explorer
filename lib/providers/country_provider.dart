@@ -151,7 +151,12 @@ class CountryProvider extends ChangeNotifier {
   }
 
   void _readFavorites() {
-    final saved = _prefs.getStringList(_favoritesKey);
-    if (saved != null) _favorites = saved.toSet();
+    try {
+      final saved = _prefs.getStringList(_favoritesKey);
+      if (saved != null) _favorites = saved.toSet();
+    } catch (_) {
+      // A broken saved value must not stop the countries from loading.
+      _favorites = <String>{};
+    }
   }
 }

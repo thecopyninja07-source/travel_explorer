@@ -17,8 +17,13 @@ class SettingsProvider extends ChangeNotifier {
   bool get hasHome => _homeAlpha2 != null;
 
   /// Reads the saved home country. Synchronous: `prefs` is already loaded.
+  /// A broken saved value is ignored, it must not crash the app.
   void load() {
-    _homeAlpha2 = _prefs.getString(_homeKey);
+    try {
+      _homeAlpha2 = _prefs.getString(_homeKey);
+    } catch (_) {
+      _homeAlpha2 = null;
+    }
     notifyListeners();
   }
 
