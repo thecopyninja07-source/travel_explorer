@@ -31,6 +31,10 @@ never pushed to GitHub.
 | --- | --- | --- | --- |
 | ![Explore](docs/screenshots/explore.png) | ![Detail](docs/screenshots/detail.png) | ![Favorites](docs/screenshots/favorites.png) | ![Trips](docs/screenshots/trips.png) |
 
+On the Android emulator (Medium Phone, API 37), with the real API:
+
+![On Android](docs/screenshots/android.png)
+
 ---
 
 ## APIs used

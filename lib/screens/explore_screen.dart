@@ -205,28 +205,44 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       ),
                     ],
                   )
-                : GridView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 210,
-                      mainAxisSpacing: 12,
-                      crossAxisSpacing: 12,
-                      // The flag is 3:2 of the card width, the text is fixed.
-                      // A fixed height avoids overflow and empty space.
-                      mainAxisExtent: 238,
-                    ),
-                    itemCount: visible.length,
-                    itemBuilder: (context, index) {
-                      final country = visible[index];
-                      return CountryCard(
-                        country: country,
-                        isFavorite: provider.isFavorite(country.alpha2),
-                        distanceKm: home == null ? null : country.distanceTo(home),
-                        isHome: home != null && country.alpha2 == home.alpha2,
-                        onTap: () => _openDetail(country),
-                        onFavoriteTap: () => provider.toggleFavorite(country.alpha2),
+                : LayoutBuilder(
+                    builder: (context, constraints) {
+                      // Card height = flag (3:2 of the card width) + text block.
+                      // The text block is taller when the distance chip is shown.
+                      const spacing = 12.0;
+                      const sidePadding = 32.0; // 16 on each side
+                      final available =
+                          (constraints.maxWidth - sidePadding).clamp(0.0, 2000.0);
+                      final columns = (available / 200).floor().clamp(2, 6);
+                      final tileWidth =
+                          (available - spacing * (columns - 1)) / columns;
+                      final textHeight = home == null ? 74.0 : 98.0;
+
+                      return GridView.builder(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        gridDelegate:
+                            SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: columns,
+                          mainAxisSpacing: spacing,
+                          crossAxisSpacing: spacing,
+                          mainAxisExtent: tileWidth / 1.5 + textHeight,
+                        ),
+                        itemCount: visible.length,
+                        itemBuilder: (context, index) {
+                          final country = visible[index];
+                          return CountryCard(
+                            country: country,
+                            isFavorite: provider.isFavorite(country.alpha2),
+                            distanceKm:
+                                home == null ? null : country.distanceTo(home),
+                            isHome:
+                                home != null && country.alpha2 == home.alpha2,
+                            onTap: () => _openDetail(country),
+                            onFavoriteTap: () =>
+                                provider.toggleFavorite(country.alpha2),
+                          );
+                        },
                       );
                     },
                   ),
