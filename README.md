@@ -14,9 +14,9 @@ distance, and the Detail screen shows the distance.
 
 ## Screenshots
 
-| Explore | Country detail | My Trips |
-| --- | --- | --- |
-| ![Explore](docs/screenshots/explore.png) | ![Detail](docs/screenshots/detail.png) | ![My Trips](docs/screenshots/trips.png) |
+| Explore | Country detail | Favorites | Trips |
+| --- | --- | --- | --- |
+| ![Explore](docs/screenshots/explore.png) | ![Detail](docs/screenshots/detail.png) | ![Favorites](docs/screenshots/favorites.png) | ![Trips](docs/screenshots/trips.png) |
 
 ---
 
