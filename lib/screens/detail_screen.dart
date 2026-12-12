@@ -172,15 +172,7 @@ class DetailScreen extends StatelessWidget {
                     country: country,
                     preferredTarget: home?.currencyCode,
                   ),
-                  const SizedBox(height: 16),
-                  Center(
-                    child: Text(
-                      'Data: REST Countries, Open-Meteo and Frankfurter',
-                      style: theme.textTheme.labelSmall
-                          ?.copyWith(color: Colors.grey),
-                    ),
-                  ),
-                  // Room for the Save button, so it does not hide the text.
+                  // Room for the Save button, so the last card stays visible.
                   const SizedBox(height: 88),
                 ],
               ),
