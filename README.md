@@ -12,6 +12,19 @@ distance, and the Detail screen shows the distance.
 
 ---
 
+## Repository map
+
+```
+lib/, test/, android/, web/   the app
+README.md, AI_LOG.md          the documents to hand in
+env.example.json              template for your API key
+docs/screenshots/             the screenshots above
+course_material/              the teacher's PDFs and slides (not part of the app)
+```
+
+`env.json` (your key) and `course_material/` are in `.gitignore`, so they are
+never pushed to GitHub.
+
 ## Screenshots
 
 | Explore | Country detail | Favorites | Trips |

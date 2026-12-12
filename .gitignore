@@ -53,3 +53,4 @@ env.json
 # Course material, not part of the app
 *.pdf
 *.pptx
+course_material/
