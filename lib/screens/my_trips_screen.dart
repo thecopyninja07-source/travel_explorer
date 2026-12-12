@@ -13,29 +13,52 @@ import 'detail_screen.dart';
 
 /// Third screen: the favorite countries and the planned trips.
 /// Both are saved on the device and come back after a restart.
-class MyTripsScreen extends StatelessWidget {
+class MyTripsScreen extends StatefulWidget {
   const MyTripsScreen({super.key});
 
   @override
+  State<MyTripsScreen> createState() => _MyTripsScreenState();
+}
+
+class _MyTripsScreenState extends State<MyTripsScreen> {
+  /// 0 = favorites, 1 = trips.
+  int _section = 0;
+
+  @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 2,
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('My Trips'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(text: 'Favorites'),
-              Tab(text: 'Trips'),
-            ],
+    return Scaffold(
+      appBar: AppBar(title: const Text('My Trips')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<int>(
+                segments: const [
+                  ButtonSegment(
+                    value: 0,
+                    label: Text('Favorites'),
+                    icon: Icon(Icons.favorite_border),
+                  ),
+                  ButtonSegment(
+                    value: 1,
+                    label: Text('Trips'),
+                    icon: Icon(Icons.card_travel),
+                  ),
+                ],
+                selected: {_section},
+                showSelectedIcon: false,
+                onSelectionChanged: (selection) {
+                  setState(() => _section = selection.first);
+                },
+              ),
+            ),
           ),
-        ),
-        body: const TabBarView(
-          children: [
-            _FavoritesTab(),
-            _TripsTab(),
-          ],
-        ),
+          Expanded(
+            child: _section == 0 ? const _FavoritesTab() : const _TripsTab(),
+          ),
+        ],
       ),
     );
   }
@@ -263,10 +286,12 @@ class _TripCard extends StatelessWidget {
                 Icon(Icons.date_range,
                     size: 15, color: theme.colorScheme.primary),
                 const SizedBox(width: 6),
-                Text(
-                  '${formatDate(trip.startDate)} - ${formatDate(trip.endDate)}'
-                  '  (${trip.days} days)',
-                  style: theme.textTheme.bodySmall,
+                Expanded(
+                  child: Text(
+                    '${formatDate(trip.startDate)} - ${formatDate(trip.endDate)}'
+                    '  (${trip.days} days)',
+                    style: theme.textTheme.bodySmall,
+                  ),
                 ),
               ],
             ),
