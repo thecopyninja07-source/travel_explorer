@@ -70,17 +70,22 @@ class _ExploreScreenState extends State<ExploreScreen> {
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: Center(
-              child: ActionChip(
-                avatar: Icon(
-                  home == null ? Icons.home_outlined : Icons.home,
-                  size: 16,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 130),
+                child: ActionChip(
+                  avatar: Icon(
+                    home == null ? Icons.home_outlined : Icons.home,
+                    size: 16,
+                  ),
+                  label: Text(
+                    home?.name ?? 'Set home',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  tooltip: 'Your home country (personal twist)',
+                  onPressed: () => _pickHome(provider),
                 ),
-                label: Text(
-                  home?.name ?? 'Set home',
-                  style: const TextStyle(fontSize: 12),
-                ),
-                tooltip: 'Your home country (personal twist)',
-                onPressed: () => _pickHome(provider),
               ),
             ),
           ),
@@ -208,7 +213,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       maxCrossAxisExtent: 210,
                       mainAxisSpacing: 12,
                       crossAxisSpacing: 12,
-                      childAspectRatio: 0.72,
+                      // The flag is 3:2 of the card width, the text is fixed.
+                      // A fixed height avoids overflow and empty space.
+                      mainAxisExtent: 238,
                     ),
                     itemCount: visible.length,
                     itemBuilder: (context, index) {
@@ -217,6 +224,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         country: country,
                         isFavorite: provider.isFavorite(country.alpha2),
                         distanceKm: home == null ? null : country.distanceTo(home),
+                        isHome: home != null && country.alpha2 == home.alpha2,
                         onTap: () => _openDetail(country),
                         onFavoriteTap: () => provider.toggleFavorite(country.alpha2),
                       );

@@ -67,7 +67,12 @@ class DetailScreen extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Colors.transparent, Colors.black54],
+                        colors: [
+                          Colors.black38,
+                          Colors.transparent,
+                          Colors.black54,
+                        ],
+                        stops: [0, 0.35, 1],
                       ),
                     ),
                   ),
@@ -175,7 +180,8 @@ class DetailScreen extends StatelessWidget {
                           ?.copyWith(color: Colors.grey),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  // Room for the Save button, so it does not hide the text.
+                  const SizedBox(height: 88),
                 ],
               ),
             ),

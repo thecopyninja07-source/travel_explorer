@@ -7,6 +7,7 @@ import 'flag_image.dart';
 /// One country in the Explore grid: flag, name, capital.
 ///
 /// [distanceKm] is not null only when the student set a home country.
+/// [isHome] shows "Home" instead of "0 km" for the home country itself.
 /// This card is also used in the favorite list.
 class CountryCard extends StatelessWidget {
   const CountryCard({
@@ -16,11 +17,13 @@ class CountryCard extends StatelessWidget {
     required this.onTap,
     required this.onFavoriteTap,
     this.distanceKm,
+    this.isHome = false,
   });
 
   final Country country;
   final bool isFavorite;
   final double? distanceKm;
+  final bool isHome;
   final VoidCallback onTap;
   final VoidCallback onFavoriteTap;
 
@@ -117,7 +120,7 @@ class CountryCard extends StatelessWidget {
                               color: theme.colorScheme.onPrimaryContainer),
                           const SizedBox(width: 4),
                           Text(
-                            formatKm(distanceKm!),
+                            isHome ? 'Home' : formatKm(distanceKm!),
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: theme.colorScheme.onPrimaryContainer,
                               fontWeight: FontWeight.w600,

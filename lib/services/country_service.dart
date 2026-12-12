@@ -21,7 +21,12 @@ class CountryService {
 
   final http.Client _client;
 
-  static const String _baseUrl = 'https://api.restcountries.com/countries/v5';
+  /// Can be overridden at build time to test without using the quota:
+  /// `--dart-define=RC_BASE_URL=http://127.0.0.1:8089/countries/v5`
+  static const String _baseUrl = String.fromEnvironment(
+    'RC_BASE_URL',
+    defaultValue: 'https://api.restcountries.com/countries/v5',
+  );
   static const int _pageSize = 100;
   static const int _maxCountries = 300;
 
