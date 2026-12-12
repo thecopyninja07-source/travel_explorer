@@ -35,6 +35,9 @@ class FlagImage extends StatelessWidget {
             fit: fit,
             width: double.infinity,
             height: double.infinity,
+            // On the web the flag server sends no CORS header, so the browser
+            // refuses the image. The fallback loads it with a plain HTML <img>.
+            webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
             errorBuilder: (_, _, _) => placeholder,
             loadingBuilder: (context, child, progress) {
               if (progress == null) return child;
@@ -51,7 +54,15 @@ class FlagImage extends StatelessWidget {
             },
           );
 
-    if (heroTag == null) return image;
-    return Hero(tag: heroTag!, child: image);
+    // A light border keeps white parts of a flag visible on a white card.
+    final bordered = DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border.all(color: const Color(0x1A000000)),
+      ),
+      child: image,
+    );
+
+    if (heroTag == null) return bordered;
+    return Hero(tag: heroTag!, child: bordered);
   }
 }
