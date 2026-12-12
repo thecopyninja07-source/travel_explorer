@@ -52,6 +52,26 @@ shows a clear message for unsupported currencies instead of crashing.
 
 ---
 
+## Target platform
+
+This is an **Android mobile app**. The phone is the target: the layout is made
+for a phone screen, and the data is saved on the device.
+
+The `web/` folder is only a second target. It is useful to test the app in a
+browser without a phone. The Android build is the one to hand in.
+
+### Open it in Android Studio
+
+1. Start Android Studio, then **Open** and choose this project folder.
+2. Wait for the Gradle sync to finish (`flutter pub get` also runs).
+3. Pick an emulator or a USB phone in the device list.
+4. Add your key. Android Studio does not pass `env.json` by default, so either:
+   - run from the terminal: `flutter run --dart-define-from-file=env.json`, or
+   - open the run configuration and put
+     `--dart-define-from-file=env.json` in **Additional run args**.
+
+   Note: the path in the run args is relative to the project root.
+
 ## How to run
 
 ### 1. Get a free REST Countries key
