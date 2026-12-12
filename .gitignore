@@ -49,3 +49,7 @@ app.*.map.json
 
 # Local secrets: the REST Countries API key
 env.json
+
+# Course material, not part of the app
+*.pdf
+*.pptx
